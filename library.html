@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Библиотека</title>
+  <script src="jquery-4.1.0.min.js"></script>
+</head>
+<body>
+
+  <nav>
+    <a href="#my">Мои книги</a>
+    <a href="#catalog">Каталог</a>
+  </nav>
+
+  <main>
+    <section id="my">
+      <h2>Мои книги</h2>
+      <ul id="my-list">
+        <li>Война и мир</li>
+        <li>Собачье сердце</li>
+        <li>Мастер и Маргарита</li>
+        <li>Солярис</li>
+      </ul>
+    </section>
+
+    <section id="catalog">
+      <h2>Каталог</h2>
+
+      <input id="search" type="text" placeholder="Поиск по названию">
+      <select id="genre-filter">
+        <option value="">Все жанры</option>
+        <option value="Роман">Роман</option>
+        <option value="Фантастика">Фантастика</option>
+        <option value="Повесть">Повесть</option>
+      </select>
+
+      <table id="books">
+        <thead>
+          <tr>
+            <th data-sort="title">Название</th>
+            <th data-sort="author">Автор</th>
+            <th data-sort="year">Год</th>
+            <th>Жанр</th>
+            <th>Статус</th>
+            <th>Рейтинг</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="book" data-id="1" data-genre="Роман" data-available="true">
+            <td class="title">Война и мир</td>
+            <td class="author">Л. Н. Толстой</td>
+            <td class="year">1869</td>
+            <td class="genre">Роман</td>
+            <td>Доступна</td>
+            <td class="rating">4.6</td>
+            <td><button class="take" type="button">Взять</button></td>
+          </tr>
+          <tr class="book" data-id="2" data-genre="Роман" data-available="true">
+            <td class="title">Мастер и Маргарита</td>
+            <td class="author">М. А. Булгаков</td>
+            <td class="year">1967</td>
+            <td class="genre">Роман</td>
+            <td>Доступна</td>
+            <td class="rating">4.8</td>
+            <td><button class="take" type="button">Взять</button></td>
+          </tr>
+          <tr class="book" data-id="3" data-genre="Фантастика" data-available="false">
+            <td class="title">Солярис</td>
+            <td class="author">С. Лем</td>
+            <td class="year">1961</td>
+            <td class="genre">Фантастика</td>
+            <td>Выдана</td>
+            <td class="rating">4.3</td>
+            <td><button class="take" type="button" disabled>Выдана</button></td>
+          </tr>
+          <tr class="book" data-id="4" data-genre="Фантастика" data-available="true">
+            <td class="title">Понедельник начинается в субботу</td>
+            <td class="author">А. и Б. Стругацкие</td>
+            <td class="year">1965</td>
+            <td class="genre">Фантастика</td>
+            <td>Доступна</td>
+            <td class="rating">4.5</td>
+            <td><button class="take" type="button">Взять</button></td>
+          </tr>
+          <tr class="book" data-id="5" data-genre="Повесть" data-available="true">
+            <td class="title">Собачье сердце</td>
+            <td class="author">М. А. Булгаков</td>
+            <td class="year">1925</td>
+            <td class="genre">Повесть</td>
+            <td>Доступна</td>
+            <td class="rating">4.4</td>
+            <td><button class="take" type="button">Взять</button></td>
+          </tr>
+          <tr class="book" data-id="6" data-genre="Фантастика" data-available="false">
+            <td class="title">Гиперион</td>
+            <td class="author">Д. Симмонс</td>
+            <td class="year">1989</td>
+            <td class="genre">Фантастика</td>
+            <td>Выдана</td>
+            <td class="rating">4.2</td>
+            <td><button class="take" type="button" disabled>Выдана</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <form id="add-form">
+        <input name="title" required placeholder="Название">
+        <input name="author" required placeholder="Автор">
+        <input name="year" type="number" required placeholder="Год">
+        <select name="genre" required>
+          <option value="Роман">Роман</option>
+          <option value="Фантастика">Фантастика</option>
+          <option value="Повесть">Повесть</option>
+        </select>
+        <button type="submit">Добавить</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="scout.js" defer></script>
+  <script src="lab1.js"></script>
+</body>
+</html>
